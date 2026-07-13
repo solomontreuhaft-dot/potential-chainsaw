@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Elite Nails | New Milford NJ | Midnight Orchid Edition</title>
+    
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;600&family=Inter:wght@300;400;700&family=Italiana&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --orchid: #e066ff;
+            --midnight: #0a0a0b;
+            --slate: #16161a;
+            --platinum: #e5e5e5;
+            --glass: rgba(255, 255, 255, 0.03);
+            --transition: all 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--midnight);
+            color: var(--platinum);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 { font-family: 'Italiana', serif; text-transform: uppercase; letter-spacing: 2px; }
+
+        /* --- ANIMATION ENGINE --- */
+        .reveal { opacity: 0; transform: translateY(40px); transition: var(--transition); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .delay-1 { transition-delay: 0.2s; }
+        .delay-2 { transition-delay: 0.4s; }
+        .delay-3 { transition-delay: 0.6s; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed; top: 0; width: 100%;
+            padding: 20px 5%; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(10, 10, 11, 0.8); backdrop-filter: blur(15px);
+            z-index: 1000; border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .logo { font-family: 'Oswald', sans-serif; font-size: 1.8rem; font-weight: 600; text-decoration: none; color: #fff; }
+        .logo span { color: var(--orchid); }
+        .nav-links a { text-decoration: none; color: var(--platinum); margin-left: 30px; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; transition: 0.3s; }
+        .nav-links a:hover { color: var(--orchid); }
+
+        /* --- HERO --- */
+        .hero {
+            height: 100vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; position: relative; overflow: hidden;
+        }
+        .hero-video-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(10,10,11,0.5), var(--midnight));
+            z-index: 1;
+        }
+        .hero-content { z-index: 2; padding: 20px; }
+        .hero h1 { font-size: clamp(3.5rem, 12vw, 8rem); margin-bottom: 10px; line-height: 1; }
+        .hero p { font-family: 'Oswald', sans-serif; font-size: 1.2rem; letter-spacing: 8px; color: var(--orchid); margin-bottom: 40px; }
+        
+        .btn-main {
+            padding: 20px 45px; text-decoration: none; background: transparent;
+            color: var(--orchid); border: 1px solid var(--orchid);
+            font-weight: bold; text-transform: uppercase; letter-spacing: 3px;
+            transition: var(--transition); display: inline-block;
+        }
+        .btn-main:hover { background: var(--orchid); color: var(--midnight); box-shadow: 0 0 30px rgba(224, 102, 255, 0.4); }
+
+        /* --- IMAGE GRID --- */
+        .section-padding { padding: 120px 8%; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+        .gallery-item { height: 600px; overflow: hidden; position: relative; background: var(--slate); }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 1.5s cubic-bezier(0.19, 1, 0.22, 1); filter: grayscale(40%); }
+        .gallery-item:hover img { transform: scale(1.1); filter: grayscale(0%); }
+        .img-caption { position: absolute; bottom: 30px; left: 30px; font-family: 'Oswald'; font-size: 1.5rem; }
+
+        /* --- TESTIMONIALS --- */
+        .testimonial-page { background: var(--slate); position: relative; }
+        .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 60px; }
+        .testi-card {
+            background: var(--glass); padding: 40px; border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 2px; transition: 0.4s;
+        }
+        .testi-card:hover { background: rgba(224, 102, 255, 0.05); border-color: var(--orchid); }
+        .testi-card p { font-style: italic; font-size: 1.1rem; margin-bottom: 20px; opacity: 0.8; }
+        .testi-user { font-family: 'Oswald'; color: var(--orchid); letter-spacing: 1px; }
+
+        /* --- GOOGLE REVIEW SECTION --- */
+        .review-cta { text-align: center; margin-top: 80px; }
+        .google-btn {
+            background: #fff; color: #000; padding: 18px 40px; text-decoration: none;
+            font-weight: bold; border-radius: 50px; display: inline-flex; align-items: center;
+            font-size: 0.9rem; transition: 0.3s; margin: 10px;
+        }
+        .google-btn:hover { background: var(--orchid); color: #fff; }
+
+        /* --- BOOKING --- */
+        .booking-flex { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+        input, select {
+            width: 100%; background: transparent; border: none; border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding: 15px 0; color: white; font-size: 1rem; margin-bottom: 30px; outline: none; transition: 0.3s;
+        }
+        input:focus { border-bottom-color: var(--orchid); }
+        .submit-btn {
+            width: 100%; padding: 20px; background: var(--orchid); border: none;
+            color: var(--midnight); font-weight: bold; text-transform: uppercase; letter-spacing: 4px;
+            cursor: pointer; transition: 0.3s;
+        }
+
+        footer { text-align: center; padding: 100px 5% 40px; border-top: 1px solid rgba(255,255,255,0.05); font-size: 0.7rem; opacity: 0.4; letter-spacing: 2px; }
+
+        @media (max-width: 900px) {
+            .gallery-grid { grid-template-columns: 1fr; }
+            .booking-flex { grid-template-columns: 1fr; }
+            .gallery-item { height: 400px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">TOP <span>ELITE</span> NAILS</a>
+        <div class="nav-links">
+            <a href="#gallery">Collection</a>
+            <a href="#reviews">Wall of Love</a>
+            <a href="#book">Reserve</a>
+            <a href="tel:2019862828" style="color: var(--orchid);">(201) 986.2828</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-video-overlay"></div>
+        <div class="hero-content">
+            <p class="reveal">New Milford • New Jersey</p>
+            <h1 class="reveal delay-1">Beyond<br>Elegance.</h1>
+            <a href="#book" class="btn-main reveal delay-2">Request Session</a>
+        </div>
+    </header>
+
+    <section id="gallery" class="section-padding">
+        <h2 class="reveal">Signature Finishes</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item reveal delay-1">
+                <img src="pink.jpg" alt="Vibrant Pink">
+                <div class="img-caption">ORCHID CHROME</div>
+            </div>
+            <div class="gallery-item reveal delay-2">
+                <img src="tan.jpg" alt="Glitter Tan">
+                <div class="img-caption">PLATINUM DUST</div>
+            </div>
+            <div class="gallery-item reveal delay-3">
+                <img src="french.jpg" alt="French Tip">
+                <div class="img-caption">ELITE FRENCH</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews" class="section-padding testimonial-page">
+        <div class="reveal" style="text-align: center;">
+            <p style="letter-spacing: 5px; color: var(--orchid);">THE FEEDBACK</p>
+            <h2 style="font-size: 3.5rem;">The Wall of Love</h2>
+        </div>
+
+        <div class="testimonial-grid">
+            <div class="testi-card reveal delay-1">
+                <p>"The only place in Bergen County I trust with my Gel-X. The precision Elizabeth has is literally insane. Worth every penny."</p>
+                <div class="testi-user">— SARAH JENKINS</div>
+            </div>
+            <div class="testi-card reveal delay-2">
+                <p>"Most clean and professional salon I've ever stepped into. The hot stone pedicure actually feels like a high-end spa treatment."</p>
+                <div class="testi-user">— MICHELLE R.</div>
+            </div>
+            <div class="testi-card reveal delay-3">
+                <p>"I drive 30 minutes just to come here. They never rush you, and the environment is so relaxing. My nails lasted 4 weeks!"</p>
+                <div class="testi-user">— AMANDA LOPEZ</div>
+            </div>
+            <div class="testi-card reveal delay-1">
+                <p>"The pink chrome set I got was the best set I've had in years. I get compliments daily. Top Elite is truly elite."</p>
+                <div class="testi-user">— RACHEL B.</div>
+            </div>
+            <div class="testi-card reveal delay-2">
+                <p>"Cleanest shop in New Milford. The team is friendly and the results are always consistent. I won't go anywhere else."</p>
+                <div class="testi-user">— JESSICA M.</div>
+            </div>
+            <div class="testi-card reveal delay-3">
+                <p>"The attention to detail during the cuticle work is what sets them apart. Truly professional nail artistry."</p>
+                <div class="testi-user">— EMILY S.</div>
+            </div>
+        </div>
+
+        <div class="review-cta reveal">
+            <!-- UPDATED LINK TO DIRECT GOOGLE SEARCH PAGE PROVIDED -->
+            <a href="https://www.google.com/search?q=top+elite+nails+new+milford+nj&oq=TOP&gs_lcrp=EgZjaHJvbWUqBggAECMYJzIGCAAQIxgnMhYIARAuGK8BGMcBGJECGIAEGIoFGI4FMgYIAhBFGDkyCAgDEEUYJxg7MhgIBBAuGEMYrwEYxwEYkgMYgAQYigUYjgUyBggFEEUYPTIGCAYQRRg9MgYIBxBFGDzSAQgyNzMwajBqOagCBrACAfEF4saTzJKLbE4&sourceid=chrome&ie=UTF-8" target="_blank" class="google-btn">
+                READ ALL REVIEWS
+            </a>
+            
+            <a href="https://www.google.com/search?q=top+elite+nails+new+milford+nj&oq=TOP&gs_lcrp=EgZjaHJvbWUqBggAECMYJzIGCAAQIxgnMhYIARAuGK8BGMcBGJECGIAEGIoFGI4FMgYIAhBFGDkyCAgDEEUYJxg7MhgIBBAuGEMYrwEYxwEYkgMYgAQYigUYjgUyBggFEEUYPTIGCAYQRRg9MgYIBxBFGDzSAQgyNzMwajBqOagCBrACAfEF4saTzJKLbE4&sourceid=chrome&ie=UTF-8" target="_blank" class="google-btn" style="background: var(--orchid); color: white;">
+                WRITE A REVIEW
+            </a>
+        </div>
+    </section>
+
+    <section id="book" class="section-padding">
+        <div class="booking-flex">
+            <div class="reveal">
+                <h2 style="font-size: 3rem;">Reserve Your<br>Moment.</h2>
+                <p style="margin: 30px 0; opacity: 0.6;">848 River Rd, New Milford, NJ 07646</p>
+                <div style="font-family: 'Oswald'; color: var(--orchid);">
+                    MON-FRI: 9:30AM — 7:30PM<br>
+                    SATURDAY: 9:00AM — 6:30PM<br>
+                    SUNDAY: CLOSED
+                </div>
+            </div>
+            <div class="reveal delay-1">
+                <form action="https://formsubmit.co/solomon.treuhaft@gmail.com" method="POST" id="mainForm">
+                    <input type="text" name="name" placeholder="FULL NAME" required>
+                    <div style="display: flex; gap: 20px;">
+                        <input type="date" id="dIn" name="date" required style="flex:1;">
+                        <input type="time" id="tIn" name="time" required style="flex:1;">
+                    </div>
+                    <select name="service">
+                        <option>GEL MANICURE</option>
+                        <option>SPA PEDICURE</option>
+                        <option>GEL-X EXTENSIONS</option>
+                        <option>ACRYLIC FULL SET</option>
+                    </select>
+                    <button type="submit" class="submit-btn">Secure Slot</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2024 TOP ELITE NAILS NEW MILFORD • PRIVATE & PROFESSIONAL
+    </footer>
+
+    <script>
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+
+        const d = document.getElementById('dIn');
+        const t = document.getElementById('tIn');
+        d.min = new Date().toISOString().split("T")[0];
+
+        document.getElementById('mainForm').onsubmit = function(e) {
+            const selDate = new Date(d.value + 'T00:00:00');
+            const day = selDate.getDay();
+            const time = t.value;
+
+            if(day === 0) { alert("Closed Sundays"); return false; }
+            if(day === 6) { 
+                if(time < "09:00" || time > "18:30") { alert("Sat: 9AM - 6:30PM"); return false; }
+            } else {
+                if(time < "09:30" || time > "19:30") { alert("Mon-Fri: 9:30AM - 7:30PM"); return false; }
+            }
+        };
+    </script>
+</body>
+</html>
